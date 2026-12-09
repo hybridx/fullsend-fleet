@@ -15,14 +15,14 @@ github:
             authorization:
                 - provider: owners_file
         - name: hybridx/react-contact-app
-      config:
-        # this repo ran all-GLM before adoption; keep code/fix on GLM
-        # instead of the preset's Muse Spark
-        agents:
-            - name: code
-              model: gateway/rits/zai-org/glm-5-3
-            - name: fix
-              model: gateway/rits/zai-org/glm-5-3
+          config:
+            # this repo ran all-GLM before adoption; keep code/fix on GLM
+            # instead of the preset's Muse Spark
+            agents:
+                - name: code
+                  model: gateway/rits/zai-org/glm-5-3
+                - name: fix
+                  model: gateway/rits/zai-org/glm-5-3
         - name: side-projects-overkill/livespark
           config:
             trace_context:
