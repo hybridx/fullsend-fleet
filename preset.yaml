@@ -66,10 +66,10 @@ agents:
   # per-run, so edits here need no fleet convergence). Both compose on
   # the official upstream code harness via pinned base: URLs.
   - name: changelog
-    source: https://raw.githubusercontent.com/hybridx/fullsend-fleet/main/harness/changelog.yaml
+    source: https://raw.githubusercontent.com/hybridx/fullsend-fleet/main/harness/changelog.yaml#sha256=04ceaf152d8ecacbeebed541495169dfef80e98824b2377a3bafc18dea9f1886
     model: gateway/rits/zai-org/glm-5-3
   - name: ci-doctor
-    source: https://raw.githubusercontent.com/hybridx/fullsend-fleet/main/harness/ci-doctor.yaml
+    source: https://raw.githubusercontent.com/hybridx/fullsend-fleet/main/harness/ci-doctor.yaml#sha256=f4a310e0e0a1d5797c86f2ad7e1fc61c6f190661ed63104073b3cd1b2d21d171
     model: gateway/rits/zai-org/glm-5-3
 allowed_remote_resources:
   # Union semantics: merges with the fullsend-ai code defaults, does not
