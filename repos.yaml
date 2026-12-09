@@ -3,7 +3,7 @@
 version: 1
 defaults:
     config_base:
-        source: https://raw.githubusercontent.com/hybridx/fullsend-fleet/main/preset.yaml
+        source: https://raw.githubusercontent.com/hybridx/fullsend-fleet/5b4a763effad470ae92b14d5fa5f78873e753749/preset.yaml
     config:
         runtime: pi
 github:
