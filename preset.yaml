@@ -3,6 +3,12 @@
 # by `fullsend repos install -f repos.yaml`. Per-field fallthrough:
 # repo overlay (config.yaml) -> this preset -> compiled-in defaults.
 version: "1"
+tracker:
+    github:
+        allowed_targets:
+            repos:
+                - fullsend-ai/fullsend
+                - fullsend-ai/agents
 runtime: pi
 roles:
   - triage

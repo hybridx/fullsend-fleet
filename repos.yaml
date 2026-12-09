@@ -3,7 +3,8 @@
 # Drift check: fullsend repos status -f repos.yaml
 version: 1
 defaults:
-  runtime: pi
+  config:
+    runtime: pi
   config_base:
     source: https://raw.githubusercontent.com/hybridx/fullsend-fleet/main/preset.yaml
     # sha256: pin after first convergence for reproducible rolls
@@ -12,5 +13,10 @@ github:
   fullsend_ref: v0.58.0
   repos:
     - name: side-projects-overkill/gym-website-ansible
+      config:
+        # authorization is overlay-only (never inherited from the base),
+        # so repos using OWNERS-based dispatch must declare it here.
+        authorization:
+            - provider: owners_file
     - name: hybridx/react-contact-app
     - name: side-projects-overkill/livespark
