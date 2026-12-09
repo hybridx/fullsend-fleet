@@ -1,0 +1,16 @@
+---
+# Composes on the official upstream code harness (ADR 0162 base
+# composition): sandbox image, policy, providers, and environment are
+# inherited unchanged from fullsend-ai/agents.
+base: https://raw.githubusercontent.com/fullsend-ai/agents/b153a501ce22159ca28364f9c3de13f16e66c2a2/harness/code.yaml
+agent: agents/ci-doctor.md
+role: coder
+slug: hybridx-ci-doctor
+description: Diagnoses failed workflow runs with root cause and next action (/fs-ci-doctor)
+schema_version: 1
+trigger: >
+  (event.entity.kind in ["work_item", "change_proposal"]
+    && event.transition.kind == "comment_added"
+    && has(event.transition.comment.command)
+    && event.transition.comment.command == "/fs-ci-doctor"
+    && event.actor.kind == "human")
