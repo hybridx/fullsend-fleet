@@ -1,0 +1,26 @@
+---
+# Fleet review harness. Base-composed on the pinned upstream review harness (ADR 0162).
+# Adds fleet-owned sub-agents for code-quality (KISS / DRY / SOLID) and a hardened
+# OWASP security persona. The fleet preset pins this file by SHA; re-pin preset.yaml
+# after any change here. This file is fetched per-run by consumers via allowed_remote_resources.
+base: https://raw.githubusercontent.com/fullsend-ai/agents/b153a501ce22159ca28364f9c3de13f16e66c2a2/harness/review.yaml
+agent: agents/review.md
+role: review
+slug: hybridx-review
+description: Fleet review - upstream review plus KISS / DRY / SOLID and OWASP security personas (/fs-review)
+schema_version: 1
+
+# Sub-agents are the upstream review personas plus 4 fleet-owned ones.
+# Each sub-agent persona prompt lives in agents/subagents/*.md in this repo.
+# The base harness defines its own image/policy/providers/trigger; this file
+# only extends the persona set (fullsend merges sub-agent maps; fleet keys
+# are additive to upstream ones when names do not collide).
+subagents:
+  code-quality-kiss: agents/subagents/code-quality-kiss.md
+  code-quality-dry: agents/subagents/code-quality-dry.md
+  code-quality-solid: agents/subagents/code-quality-solid.md
+  security-audit: agents/subagents/security-audit.md
+
+skills:
+  - skills/code-quality
+  - skills/security-audit

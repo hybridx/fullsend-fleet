@@ -46,12 +46,16 @@ agents:
       # which resolves to the unavailable anthropic-vertex provider.
       # Every persona must be remapped (ADR 104).
       challenger: gateway/rits/zai-org/glm-5-3
+      code-quality-dry: gateway/rits/zai-org/glm-5-3
+      code-quality-kiss: gateway/rits/zai-org/glm-5-3
+      code-quality-solid: gateway/rits/zai-org/glm-5-3
       correctness: gateway/rits/zai-org/glm-5-3
       cross-repo-contracts: gateway/rits/zai-org/glm-5-3
       docs-currency: gateway/rits/zai-org/glm-5-3
       intent-coherence: gateway/rits/zai-org/glm-5-3
       risk-assessment: gateway/rits/zai-org/glm-5-3
       security: gateway/rits/zai-org/glm-5-3
+      security-audit: gateway/rits/zai-org/glm-5-3
       security-triage: gateway/rits/zai-org/glm-5-3
       style-conventions: gateway/rits/zai-org/glm-5-3
       user-experience: gateway/rits/zai-org/glm-5-3
